@@ -100,6 +100,7 @@ export const RUOLI = {
                         SuperUtente         : 'S',
                         Tecnico             : 'T',
                         Dipendente          : 'D',
+                        Magazziniere        : 'M',
                         Clienti             : 'C',      
                      }
 

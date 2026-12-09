@@ -2520,7 +2520,7 @@ import VUEAllegati, { TSchedaAllegati } from '../../components/VUEAllegati.vue';
         if (SystemInformation.UserInformation.Ruolo == RUOLI.Dipendente && !SystemInformation.AccessRights.DipendentePuoCancellareDoc())
           return false;
 
-        if(SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente)
+        if(SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente || SystemInformation.UserInformation.Ruolo == RUOLI.Magazziniere)
           return this.Eliminabile
         else return false
     }

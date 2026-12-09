@@ -71,9 +71,7 @@
                                     </td>
                                     <td style="vertical-align:middle">{{Utente.USERNAME}}</td>
                                     <td style="vertical-align:middle">{{Utente.RAGIONE_SOCIALE}}</td>
-                                    <td style="vertical-align:middle" v-if="Utente.ROLE == Ruoli.Amministratore">Amministratore</td>
-                                    <td style="vertical-align:middle" v-if="Utente.ROLE == Ruoli.SuperUtente">Super Utente</td>
-                                    <td style="vertical-align:middle" v-if="Utente.ROLE == Ruoli.Dipendente">Dipendente</td>
+                                    <td style="vertical-align:middle">{{DescrizioneRuolo(Utente.ROLE)}}</td>
                                     <td style="vertical-align:middle">{{Utente.EMAIL}}</td>                                     
                                     <td style="vertical-align:middle">
                                         <button type="button" class="btn btn-info" @click="OnClickResettaPasswordUtente(Utente)" style="width:100%">Reset password</button>
@@ -125,6 +123,18 @@ export default {
     },
     methods :
     {
+      DescrizioneRuolo(Ruolo)
+      {
+         switch(Ruolo)
+         {
+            case this.Ruoli.Amministratore : return 'Amministratore'
+            case this.Ruoli.SuperUtente    : return 'Super Utente'
+            case this.Ruoli.Dipendente     : return 'Dipendente'
+            case this.Ruoli.Magazziniere   : return 'Magazziniere'
+            default                        : return 'Ruolo non valido'
+         }
+      },
+
       ConfermaElimina()
       {
          var ObjQuery = { Operazioni: [] };
@@ -222,6 +232,8 @@ export default {
             case this.Ruoli.Amministratore : this.Modello = 'Admin_GestioneUtenti'
             break
             case this.Ruoli.SuperUtente    : this.Modello = 'SuperUtente_GestioneUtenti'
+            break
+            case this.Ruoli.Magazziniere   : this.Modello = 'SuperUtente_GestioneUtenti'
             break
             default                        : this.Modello = ''
        }

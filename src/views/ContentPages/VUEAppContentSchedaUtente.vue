@@ -133,8 +133,9 @@
                      DatiProfilo     : {},
                      Ruoli           : RUOLI,
                      Modello         : '',
-                     ObjRuoli        : [{Id: 'S', Descrizione: 'SuperUtente'},
-                                        {Id: 'D', Descrizione: 'Dipendente'}],
+                     ObjRuoli        : [{Id: RUOLI.SuperUtente, Descrizione: 'SuperUtente'},
+                                        {Id: RUOLI.Dipendente, Descrizione: 'Dipendente'},
+                                        {Id: RUOLI.Magazziniere, Descrizione: 'Magazziniere'}],
                      RuoloUtente     : SystemInformation.UserInformation.Ruolo,
                   }
         },
@@ -215,6 +216,8 @@
                     case this.Ruoli.Amministratore : this.Modello = 'Admin_GestioneUtenti'
                     break
                     case this.Ruoli.SuperUtente    : this.Modello = 'SuperUtente_GestioneUtenti'
+                    break
+                    case this.Ruoli.Magazziniere   : this.Modello = 'SuperUtente_GestioneUtenti'
                     break
                     default                        : this.Modello = ''
             }

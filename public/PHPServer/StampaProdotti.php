@@ -102,14 +102,14 @@
               if($PrimaRiga)
               {
                 $PrimaRiga = false;
-                $Result->BAND_HEADER_PRODOTTI[0]->LB_SETTORE = $Row['SETTORE'];
+                $Result->BAND_HEADER_PRODOTTI[0]->LB_SETTORE = $Row['SETTORE'] ?? '';
               } 
                 $DatiProdotto = new TDatiProdotto();
-                $DatiProdotto->LB_MAGAZZINO = $Row['NOME_MAGAZZINO'];
-                $DatiProdotto->LB_DESCRIZIONE = $Row['NOME_PRODOTTO'];
+                $DatiProdotto->LB_MAGAZZINO = $Row['NOME_MAGAZZINO'] ?? '';
+                $DatiProdotto->LB_DESCRIZIONE = $Row['NOME_PRODOTTO'] ?? '';
                 $DatiProdotto->LB_QUANTITA = number_format(($Row['QUANTITA_MAGAZZINO'] ?? 0)/100);
                 $DatiProdotto->LB_SOGLIA_DI_ALLARME = $Row['SOGLIA_ALLARME'] ?? 0;
-                $DatiProdotto->SETTORE = $Row['SETTORE'];
+                $DatiProdotto->SETTORE = $Row['SETTORE'] ?? '';
                 array_push($Result->BAND_PRODOTTI,$DatiProdotto);
             }
           }

@@ -2481,14 +2481,18 @@ export default
           }
         }
 
-        var PagIniziale = new TFilterCliente()
+        var PagClienti  = new TFilterCliente()
+        var PagProdotti = new TFilterProdotto()
+        var PagIniziale = PagClienti
+        if(SystemInformation.UserInformation.Ruolo == RUOLI.Magazziniere)
+          PagIniziale = PagProdotti
         var Modello = {
                         Ricercaincorso                                            : false,
                         DisponiInCorso                                            : false,
                         BloccaWatchFiltraDati                                     : false,
                         Secondi                                                   : 0,
                         Timer                                                     : null,
-                        FilterCliente                                             : PagIniziale,
+                        FilterCliente                                             : PagClienti,
                         OrdinamentoSaldoClienti                                   : 'C',
                         OrdinamentoSaldoFornitori                                 : 'C',
                         FilterFattura                                             : new TFilterFattura(),
@@ -2498,7 +2502,7 @@ export default
                         FilterPreventivo                                          : new TFilterPreventivo(),
                         FilterFatturaPassiva                                      : new TFilterFatturaPassiva(),
                         FilterNotaDiCreditoPassiva                                : new TFilterNotaDiCreditoPassiva(),
-                        FilterProdotto                                            : new TFilterProdotto(),
+                        FilterProdotto                                            : PagProdotti,
                         FilterMovimento                                           : new TFilterMovimento(),
                         FilterDDT                                                 : new TFilterDDT(),
                         FilterFornitore                                           : new TFilterFornitore(),
@@ -4842,7 +4846,10 @@ export default
 
       OnClickPaginaPrincipale()
       {
-         this.CurrentFilter = this.FilterCliente;
+         if(SystemInformation.UserInformation.Ruolo == RUOLI.Magazziniere)
+           this.CurrentFilter = this.FilterProdotto;
+         else
+           this.CurrentFilter = this.FilterCliente;
       },
 
       OnClickApriPopupComunicazioni()

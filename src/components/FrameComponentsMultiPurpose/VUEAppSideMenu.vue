@@ -120,8 +120,8 @@ export default
                                   ColorType   : "bg-info" 
                                 });
 
-//--------------------------------- Nascondere tranne che ad Amministratore e Superutente _BEGIN_ ------------------------------------------------------------------------------------
-          if (SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente)
+//--------------------------------- Nascondere tranne che ad Amministratore, Superutente, Magazziniere ------------------------------------------------------------------------------------
+          if (SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente || SystemInformation.UserInformation.Ruolo == RUOLI.Magazziniere)
           {
             AMenu = this.SideMenu.AddChild(this.MenuLaterale? "Amministrazione" : "Amm.",
                                           { 
@@ -212,9 +212,9 @@ export default
 
           }
           
-//--------------------------------- Nascondere tranne che ad Amministratore e Superutente _BEGIN_ ------------------------------------------------------------------------------------
+//--------------------------------- Nascondere tranne che ad Amministratore,Superutente e Magazziniere ------------------------------------------------------------------------------------
           
-          if (SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente)
+          if (SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente || SystemInformation.UserInformation.Ruolo == RUOLI.Magazziniere)
           {
             AMenu = this.SideMenu.AddChild(this.MenuLaterale? "Configurazioni" : "Config.",
                                           { 
@@ -296,7 +296,7 @@ export default
                                     });
             }
             
-            if (SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente)
+            if (SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente || SystemInformation.UserInformation.Ruolo == RUOLI.Magazziniere)
             {
               AMenu2.AddChild("Config. pannello amm.",
                                 { 
@@ -365,10 +365,10 @@ export default
                                 });
           }
 
-//--------------------------------- Nascondere tranne che ad Amministratore e Superutente __END__ ------------------------------------------------------------------------------------
+//--------------------------------- Nascondere tranne che ad Amministratore,Superutente e magazziniere ------------------------------------------------------------------------------------
 
 
-          if (SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente)
+          if (SystemInformation.UserInformation.Ruolo == RUOLI.Amministratore || SystemInformation.UserInformation.Ruolo == RUOLI.SuperUtente || SystemInformation.UserInformation.Ruolo == RUOLI.Magazziniere)
           {
             AMenu = this.SideMenu.AddChild(this.MenuLaterale? "Gestione" : "Gest.",
                                           { 
