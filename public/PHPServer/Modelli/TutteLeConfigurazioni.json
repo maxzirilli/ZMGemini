@@ -100,6 +100,10 @@
 		{
 			"Name" : "Contropartite",
 			"SQL" : "SELECT *\n  FROM contropartite\n"
+		},
+		{
+			"Name" : "TipologieProdotti",
+			"SQL" : "SELECT *\nFROM tipologie_prodotti\n"
 		}
 	],
 	"SelectSQL" : [

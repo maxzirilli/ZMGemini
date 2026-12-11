@@ -2155,87 +2155,80 @@
      </div>
 
 
-     <div v-if="!DatiInModifica && CurrentFilter.GetFilterId() == 'Prodotti'" class="breadcrumb no-border no-radius b-b b-light pull-in" style="height:50px;">
-        <div class="col-md-10" style="padding:0px">
-        
-          <div style="float: left;font-size:14px;padding-top: 5px;width:4%;text-align: right; padding-right: 10px;">
-            <label>Nome</label>
-          </div>
-          <div style="float:left;width:18%">
+     <div v-if="!DatiInModifica && CurrentFilter.GetFilterId() == 'Prodotti'" class="breadcrumb no-border no-radius b-b b-light pull-in" style="padding-bottom:8px;">
+        <div class="row" style="margin:0px;">
+          <div class="col-xs-12 col-sm-6 col-lg-3" style="padding:0px 10px 8px 0px;">
+            <label style="float:left;width:90px;margin-top:7px;padding-right:6px;text-align:left;white-space:nowrap;">Nome</label>
             <VUEInputProdotti v-model="FilterProdotto.NomeProdotto"
+             style="float:left;width:calc(100% - 90px);"
              @onUpdate="newValue => FilterProdotto.NomeProdotto = newValue">
             </VUEInputProdotti>
-          </div> 
-
-          <div style="float: left;font-size:14px;padding-top: 5px;width:7%;text-align: right; padding-right: 10px;">
-            <label>Part number</label>
           </div>
-          <div style="float:left;width:9%">
-            <input type="text" class="form-control" v-model="FilterProdotto.PartNumber">
-          </div> 
-          <div style="float: left;font-size:14px;padding-top: 5px;width:6%;text-align: right; padding-right: 10px;">
-            <label>Barcode</label>
+          <div class="col-xs-12 col-sm-6 col-lg-3" style="padding:0px 10px 8px 0px;">
+            <label style="float:left;width:90px;margin-top:7px;padding-right:6px;text-align:left;white-space:nowrap;">Part number</label>
+            <input type="text" class="form-control" style="float:left;width:calc(100% - 90px);" v-model="FilterProdotto.PartNumber">
           </div>
-          <div style="float:left;width:9%">
-            <input type="text" class="form-control" v-model="FilterProdotto.Barcode">
-          </div> 
-          <div>
-            <!-- Filtro Settore-->
-            <div style="float: left;font-size:14px;padding-top: 5px;width:5%;text-align: right; padding-right: 10px;">
-              <label>Settore</label>
-            </div>
-            <div style="float:left;width:10%">
-              <select class="form-control" v-model="FilterProdotto.Settore">
-                  <option selected :value="-1">-</option>
-                  <option v-for="(Settore) in LsSettori" :key="Settore.CHIAVE" :value="Settore.CHIAVE">
-                      {{ Settore.DESCRIZIONE }}
-                  </option>
-              </select>
-            </div> 
-            <div style="float: left;font-size:14px;padding-top: 5px;width:7%;text-align: right; padding-right: 10px;">
-              <label>Magazzino</label>
-            </div>
-            <div style="float:left;width:10%">
-              <select class="form-control" v-model="FilterProdotto.IdMagazzino">
-                  <option selected :value="-1">-</option>
-                  <option v-for="(Magazzino) in LsMagazzini" :key="Magazzino.CHIAVE" :value="Magazzino.CHIAVE">
-                      {{ Magazzino.DESCRIZIONE }}
-                  </option>
-              </select>
-            </div> 
-            <!-- Filtro Prodotti Sottosoglia-->
-            <div style="float: left;font-size:14px;padding-top: 5px;width:11%;text-align: right; padding-right: 10px;">
-              <label>Prodotti sottosoglia</label>
-            </div>
-            <div style="float:left;width:2%;padding-top: 1px">
-              <input type="checkbox" style="height:20px" class="form-control" v-model="FilterProdotto.SoloSottosoglia" />
-            </div> 
+          <div class="col-xs-12 col-sm-6 col-lg-3" style="padding:0px 10px 8px 0px;">
+            <label style="float:left;width:90px;margin-top:7px;padding-right:6px;text-align:left;white-space:nowrap;">Barcode</label>
+            <input type="text" class="form-control" style="float:left;width:calc(100% - 90px);" v-model="FilterProdotto.Barcode">
+          </div>
+          <div class="col-xs-12 col-sm-6 col-lg-3" style="padding:0px 10px 8px 0px;">
+            <label style="float:left;width:90px;margin-top:7px;padding-right:6px;text-align:left;white-space:nowrap;">Settore</label>
+            <select class="form-control" style="float:left;width:calc(100% - 90px);" v-model="FilterProdotto.Settore">
+              <option selected :value="-1">-</option>
+              <option v-for="(Settore) in LsSettori" :key="Settore.CHIAVE" :value="Settore.CHIAVE">
+                {{ Settore.DESCRIZIONE }}
+              </option>
+            </select>
           </div>
         </div>
 
-        <div class="col-md-2" style="padding:0px">
-
-          <button style="float:right;margin-right:15px;width:5%;min-width: 100px" @click="FiltraDati" class="btn btn-info">[F2] Cerca</button>
-          <div class="btn-group open" style="float:right;margin-right:5px">
-
-           <img src="@/assets/images/MenuExcel.png" style="margin-top:-8px;cursor:pointer;" @click="OnClickPopupProdottiExcel()">
-
-            <img src="@/assets/images/Stampa.png" style="margin-top:-8px;cursor:pointer" @click="OnClickStampa(false,false,false, false,false,true, false)">
-              <ul v-if="MenuStampa.length != 0" class="dropdown-menu" style="width:200%">
-                <li v-for="(AMenu,index) in MenuStampa" :Key="index">
-                  <a v-if="AMenu.Caption != ''" @click="OnNextMenuStampa(AMenu)">
-                      {{AMenu.Caption}}
-                      <i v-if="AMenu.SubMenu != undefined" style="margin-left:15px;" class="fa fa-angle-right text-success"></i>
-                  </a>
-                  <div v-else class="ZMSeparatoreMenu"></div>
-                </li>
-                <li>
-                  <div class="ZMSeparatoreMenu"></div>
-                </li>
-                <li>
-                  <a @click="MenuStampa = []">Chiudi</a>
-                </li>
-              </ul>
+        <div class="row" style="margin:0px;">
+          <div class="col-xs-12 col-sm-6 col-lg-3" style="padding:0px 10px 0px 0px;">
+            <label style="float:left;width:90px;margin-top:7px;padding-right:6px;text-align:left;white-space:nowrap;">Tipologia</label>
+            <select class="form-control" style="float:left;width:calc(100% - 90px);" v-model="FilterProdotto.Tipologia">
+              <option :value="-1">-</option>
+              <option v-for="Tipologia in LsTipologieProdotti" :key="Tipologia.CHIAVE" :value="Tipologia.CHIAVE">{{Tipologia.DESCRIZIONE}}</option>
+            </select>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-lg-3" style="padding:0px 10px 0px 0px;">
+            <label style="float:left;width:90px;margin-top:7px;padding-right:6px;text-align:left;white-space:nowrap;">Magazzino</label>
+            <select class="form-control" style="float:left;width:calc(100% - 90px);" v-model="FilterProdotto.IdMagazzino">
+              <option selected :value="-1">-</option>
+              <option v-for="(Magazzino) in LsMagazzini" :key="Magazzino.CHIAVE" :value="Magazzino.CHIAVE">
+                {{ Magazzino.DESCRIZIONE }}
+              </option>
+            </select>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-lg-3" style="padding:0px 10px 0px 0px;">
+            <label style="float:left;width:90px;margin-top:7px;padding-right:6px;text-align:left;white-space:nowrap;">Sottosoglia</label>
+            <div style="float:left;width:calc(100% - 90px);height:34px;padding-top:7px;">
+              <input type="checkbox" style="width:20px;height:20px;margin:0px;" class="form-control" v-model="FilterProdotto.SoloSottosoglia" />
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-lg-3" style="padding:0px 10px 0px 0px;">
+            <div style="float:left;margin-left:90px;white-space:nowrap;">
+              <button style="min-width:100px;margin-right:5px;" @click="FiltraDati" class="btn btn-info">[F2] Cerca</button>
+              <div class="btn-group open" style="vertical-align:middle;">
+                <img src="@/assets/images/MenuExcel.png" style="width:36px;height:36px;cursor:pointer;" @click="OnClickPopupProdottiExcel()">
+                <img src="@/assets/images/Stampa.png" style="width:36px;height:36px;cursor:pointer;" @click="OnClickStampa(false,false,false, false,false,true, false)">
+                <ul v-if="MenuStampa.length != 0" class="dropdown-menu" style="min-width:200px;left:auto;right:0;">
+                  <li v-for="(AMenu,index) in MenuStampa" :Key="index">
+                    <a v-if="AMenu.Caption != ''" @click="OnNextMenuStampa(AMenu)">
+                        {{AMenu.Caption}}
+                        <i v-if="AMenu.SubMenu != undefined" style="margin-left:15px;" class="fa fa-angle-right text-success"></i>
+                    </a>
+                    <div v-else class="ZMSeparatoreMenu"></div>
+                  </li>
+                  <li>
+                    <div class="ZMSeparatoreMenu"></div>
+                  </li>
+                  <li>
+                    <a @click="MenuStampa = []">Chiudi</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
      </div>
@@ -2589,6 +2582,7 @@ export default
                         LsMesi                                                    : TZDateFunct.GetMesiInItaliano(),
                         LsZone                                                    : SystemInformation.Configurazioni.Zone,
                         LsSettori                                                 : SystemInformation.Configurazioni.Settori,
+                        LsTipologieProdotti                                       : SystemInformation.Configurazioni.TipologieProdotti,
                         LsMagazzini                                               : SystemInformation.Configurazioni.Magazzini,
                         LsTecnici                                                 : SystemInformation.Configurazioni.Tecnici,
                         VisualizzaPrimaNota                                       : false,

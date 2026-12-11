@@ -29,30 +29,25 @@
 
    <div  v-if="Tabs.ActiveTab == 'Generale'">
 
-      <div class="ZMNuovaRigaScheda" style="padding-top:5px">
+      <div class="ZMNuovaRigaScheda" style="padding-top:5px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
 
-        <div style="float:left;margin-right:5px;margin-top: 10px;">
-          <input style="float:left;margin-top:2px"
+        <div style="display:flex;align-items:center;gap:5px;white-space:nowrap;">
+          <input style="margin:0px;"
                 type="checkbox"
                 v-model="SchedaProdotto.Dati.PRODOTTO_COMPOSTO"
                 @click="EliminaProdottoSemplice"/>
+          <label style="font-weight:bold;margin:0px;">Composto</label>
         </div>
-
-        <div style="float:left;margin-top: 9px;">
-          <label style="font-weight: bold;">Prodotto composto&nbsp;&nbsp;</label>
-        </div>
-
-        <div style="float:left; width:60%; margin-left:10px;">
 
           <label class="btn"
                 style="cursor:pointer;
                         background-color:white;
-                        width:150px;
+                        width:140px;
                         border-radius:20px;
                         border:1px solid #ccc;
-                        float:left;
-                        text-align:center;">
-            Inserisci immagine
+                        text-align:center;
+                        margin:0px;">
+          Immagine
 
             <input style="display:none;"
                   type="file"
@@ -65,18 +60,17 @@
                 style="cursor:pointer;
                         background-color:white;
                         width:150px;
-                        margin-left:10px;
                         border-radius:20px;
                         border:1px solid #ccc;
-                        float:left;
-                        text-align:center;"
+                        text-align:center;
+                        margin:0px;"
                 @click="GeneraBarcode">
             Genera barcode
           </label>
 
-          <div style="float:left; margin-left:15px; margin-top:3px;">
+          <div style="display:flex;align-items:center;gap:4px;">
 
-            <label style="font-weight:bold; margin-right:5px;width: 24%;">
+            <label style="font-weight:bold;margin:0px;white-space:nowrap;">
               Barcode
             </label>
 
@@ -86,35 +80,47 @@
                   maxlength="13"
                   inputmode="numeric"
                   @input="PulisciBarcode"
-                  style="width:150px; display:inline-block; text-align:right;">
+                  style="width:150px;text-align:right;">
           </div>
 
-        </div>
+          <div style="display:inline-block;max-width:100%;white-space:nowrap;">
+              <label style="display:inline-block;width:auto;font-weight:bold;margin:0px 3px 0px 0px;vertical-align:middle;">Settore</label>
+              <select class="form-control" style="display:inline-block;width:250px;max-width:calc(100% - 55px);vertical-align:middle;"
+                      v-model="SchedaProdotto.Dati.ID_SETTORE">
+                <option value="-1">-</option>
+                <option v-for="SelectOption in ListaSettori"
+                        :key="SelectOption.CHIAVE"
+                        :value="SelectOption.CHIAVE">
+                  {{SelectOption.DESCRIZIONE}}
+                </option>
+              </select>
+            <label v-if="SchedaProdotto.Dati.ID_SETTORE == -1"
+                  class="ZMFormLabelError" style="display:block;">Campo obbligatorio</label>
+          </div>
 
-        <div style="float:right; text-align:right;">
+        <div style="margin-left:auto;text-align:right;">
           <div v-if="SchedaProdotto.Dati.BARCODE"
               class="ZBarcodeContent"
-              style="margin-top:0px;padding-right: 20%;">
+              style="margin-top:0px;">
             <div class="ZBarcodeBox">
               <label>{{BarcodeVisuale}}</label>
             </div>
           </div>
         </div>
 
-        <div style="clear:both; height:10px;"></div>
-
       </div>
       
-      <div class="ZMNuovaRigaScheda" style="padding-top:5px">
+      <div class="ZMNuovaRigaScheda" style="padding-top:5px;display:flex;flex-wrap:wrap;gap:20px;">
 
-        <div v-if="SchedaProdotto.Dati.ImmagineProdotto != '' && SchedaProdotto.Dati.ImmagineProdotto != null" style="float:left; margin-right:20px;">
+        <div v-if="SchedaProdotto.Dati.ImmagineProdotto" style="flex:0 0 250px;max-width:100%;">
             <img :src="SchedaProdotto.Dati.ImmagineProdotto"
-                style="height:250px; width:250px; max-width:250px; max-height:250px; border:1px solid #ddd;">
+                style="height:250px; width:250px; max-width:100%; max-height:250px; border:1px solid #ddd;">
         </div>
 
-       <div style="float:left; width:70%;">
+       <div style="flex:1 1 300px;min-width:0px;">
 
-          <div style="float:left; width:32%; margin-right:1%;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div style="flex:2 1 300px;min-width:0px;">
             <label style="font-weight:bold;">Nome prodotto</label>
             <input type="text" class="form-control"
                   v-model="SchedaProdotto.Dati.NOME_PRODOTTO">
@@ -122,82 +128,77 @@
                   class="ZMFormLabelError">Campo obbligatorio</label>
           </div>
 
-          <div style="float:left; width:20%; margin-right:1%;">
+          <div style="flex:1 1 180px;min-width:0px;">
             <label style="font-weight:bold;">Part number</label>
             <input type="text" class="form-control"
                   v-model="SchedaProdotto.Dati.PART_NUMBER">
           </div>
 
-          <div style="float:left; width:32%;">
-            <label style="font-weight:bold;">Settore</label>
-            <select class="form-control"
-                    v-model="SchedaProdotto.Dati.ID_SETTORE">
+        </div>
 
-              <option value="-1">-</option>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div style="flex:1 1 180px;min-width:0px;">
+          <label style="font-weight:bold;">Tipologia</label>
+          <select class="form-control" v-model="SchedaProdotto.Dati.ID_TIPOLOGIA_PRODOTTO">
+            <option :value="-1">-</option>
+            <option v-for="SelectOption in ListaTipologieProdotti"
+                    :key="SelectOption.CHIAVE"
+                    :value="SelectOption.CHIAVE">
+              {{SelectOption.DESCRIZIONE}}
+            </option>
+          </select>
+        </div>
 
-              <option v-for="SelectOption in ListaSettori"
-                      :key="SelectOption.CHIAVE"
-                      :value="SelectOption.CHIAVE">
-                {{SelectOption.DESCRIZIONE}}
-              </option>
-
-            </select>
-
-            <label v-if="SchedaProdotto.Dati.ID_SETTORE == -1"
-                  class="ZMFormLabelError">Campo obbligatorio</label>
-          </div>
-
-        <div style="clear:both; height:10px;"></div>
-
-        <div style="float:left; width:86%;">
+        <div style="flex:2 1 300px;min-width:0px;">
           <label style="font-weight:bold;">Descrizione</label>
           <input type="text" class="form-control"
                 v-model="SchedaProdotto.Dati.DESCRIZIONE">
         </div>
 
-        <div style="clear:both; height:10px;"></div>
+        </div>
 
-        <div style="float:left; width:19%; margin-right:1%;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div style="flex:1.3 1 160px;min-width:0px;">
           <label style="font-weight:bold;">Prezzo imponibile [€]</label>
           <input type="number" class="form-control"
                 v-model="SchedaProdotto.Dati.PREZZO_IMPONIBILE"
                 step="0.01">
         </div>
 
-        <div style="float:left; width:15%; margin-right:1%;">
+        <div style="flex:1 1 100px;min-width:0px;">
           <label style="font-weight:bold;">IVA</label>
           <input type="number" class="form-control"
                 v-model="SchedaProdotto.Dati.IVA"
                 step="0.1">
         </div>
 
-        <div style="float:left; width:15%; margin-right:1%;">
+        <div style="flex:1 1 140px;min-width:0px;">
           <label style="font-weight:bold;">Ultimo acquisto</label>
           <input type="number" class="form-control"
                 v-model="SchedaProdotto.Dati.PREZZO_ULTIMO_ACQUISTO"
                 step="0.01">
         </div>
 
-        <div style="float:left; width:15%; margin-right:1%;">
+        <div style="flex:1 1 150px;min-width:0px;">
           <label style="font-weight:bold;">Data acquisto</label>
           <input type="date" class="form-control"
                 v-model="SchedaProdotto.Dati.DATA_ULTIMO_ACQUISTO">
         </div>
 
-        <div style="float:left; width:15%;">
+        <div style="flex:1 1 120px;min-width:0px;">
           <label style="font-weight:bold;">U.M.</label>
           <VUEInputUdm v-model="SchedaProdotto.Dati.UNITA_DI_MISURA"
                       class="form-control" />
         </div>
 
-        <div style="float:left; width:19%; margin-top:1%;">
+        </div>
+
+        <div style="width:300px;max-width:100%;">
           <label style="font-weight:bold;">Contropartita</label>
           <VUEInputContropartita v-model="SchedaProdotto.Dati.ID_CONTROPARTITA"/>
         </div>
 
        </div>
-
-  <div style="clear:both;"></div>
 
      </div>
       <!-- <div class="ZMNuovaRigaScheda" style="padding-top:5px">
@@ -346,6 +347,7 @@
                                                   PREZZO_IMPONIBILE       : TSchedaGenerica.PrepareForRecordInteger(this.Dati.PREZZO_IMPONIBILE * 100) ,
                                                   IVA                     : TSchedaGenerica.PrepareForRecordInteger(this.Dati.IVA * 10) ,
                                                   ID_SETTORE              : TSchedaGenerica.PrepareForRecordListIndex(this.Dati.ID_SETTORE),
+                                                  ID_TIPOLOGIA_PRODOTTO   : TSchedaGenerica.PrepareForRecordListIndex(this.Dati.ID_TIPOLOGIA_PRODOTTO),
                                                   UNITA_DI_MISURA         : TSchedaGenerica.PrepareForRecordListIndex(this.Dati.UNITA_DI_MISURA),
                                                   DATA_ULTIMO_ACQUISTO    : TSchedaGenerica.PrepareForRecordDate(this.Dati.DATA_ULTIMO_ACQUISTO),
                                                   PREZZO_ULTIMO_ACQUISTO  : TSchedaGenerica.PrepareForRecordInteger(this.Dati.PREZZO_ULTIMO_ACQUISTO * 100),
@@ -616,6 +618,7 @@
                                                                 PART_NUMBER                      : TSchedaGenerica.DisponiFromString(ArrayInfo[0].PART_NUMBER),                                                                PREZZO_IMPONIBILE       : TSchedaGenerica.DisponiFromInteger(ArrayInfo[0].PREZZO_IMPONIBILE)  / 100,
                                                                 IVA                              : TSchedaGenerica.DisponiFromInteger(ArrayInfo[0].IVA)  / 10,
                                                                 ID_SETTORE                       : TSchedaGenerica.DisponiFromListIndex(ArrayInfo[0].ID_SETTORE),                                                               
+                                                                ID_TIPOLOGIA_PRODOTTO            : TSchedaGenerica.DisponiFromListIndex(ArrayInfo[0].ID_TIPOLOGIA_PRODOTTO),
                                                                 UNITA_DI_MISURA                  : TSchedaGenerica.DisponiFromListIndex(ArrayInfo[0].UNITA_DI_MISURA),                                                               
                                                                 PREZZO_ULTIMO_ACQUISTO           : TSchedaGenerica.DisponiFromInteger(ArrayInfo[0].PREZZO_ULTIMO_ACQUISTO) / 100,                                                               
                                                                 QUANTITA_SUGGERITA               : TSchedaGenerica.DisponiFromInteger(ArrayInfo[0].QUANTITA_SUGGERITA),                                                               
@@ -679,6 +682,7 @@
                       DESCRIZIONE                      : '',
                       PART_NUMBER                      : '',
                       ID_SETTORE                       : -1,
+                      ID_TIPOLOGIA_PRODOTTO            : -1,
                       UNITA_DI_MISURA                  : -1,
                       PREZZO_IMPONIBILE                : 0,
                       DATA_ULTIMO_ACQUISTO             : '',
@@ -773,6 +777,7 @@
     {
       return { 
                ListaSettori                  : [],
+               ListaTipologieProdotti        : SystemInformation.Configurazioni.TipologieProdotti,
                NomeProgramma                 : NOME_PROGRAMMA,
                PopupCancellaProdottiSemplici : false,
                Barcode                       : '',

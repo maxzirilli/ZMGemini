@@ -67,6 +67,8 @@ export const TIdSideMenu =
 
    AMM_FATTURE_ELETTRONICHE        : 40,
 
+   CFG_TIPOLOGIE_PRODOTTI          : 41,
+
    CFG_VOCI_PREVENTIVI_PREDEFINITE : 42,
 
    AMM_IMPORTAZIONE_FATT_PASS      : 43,
@@ -154,6 +156,8 @@ export default
             case TIdSideMenu.ATTR_ALTRI_PREZZI                    : this.$router.push('/appMainWindow/AltriPrezziariAttr');
                                                                     break;                                                                    
             case TIdSideMenu.CFG_SETTORI                          : this.$router.push('/appMainWindow/Settori');
+                                                                    break;
+            case TIdSideMenu.CFG_TIPOLOGIE_PRODOTTI               : this.$router.push('/appMainWindow/TipologieProdotti');
                                                                     break;
             case TIdSideMenu.CFG_MAGAZZINI                        : this.$router.push('/appMainWindow/Magazzini');
                                                                     break;

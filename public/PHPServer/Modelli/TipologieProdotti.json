@@ -1,0 +1,23 @@
+{
+	"RuoliAbilitati" : "",
+	"EditSQL" : [
+		{
+			"Name" : "Insert",
+			"SQL" : "INSERT INTO tipologie_prodotti (CHIAVE,DESCRIZIONE)\n     VALUES (:NewKey1,#DESCRIZIONE)\n"
+		},
+		{
+			"Name" : "Update",
+			"SQL" : "UPDATE tipologie_prodotti\n   SET DESCRIZIONE=#DESCRIZIONE\n WHERE CHIAVE = :CHIAVE\n"
+		},
+		{
+			"Name" : "Delete",
+			"SQL" : "DELETE FROM tipologie_prodotti WHERE CHIAVE = :CHIAVE\n"
+		}
+	],
+	"SelectSQL" : [
+		{
+			"Name" : "Tutto",
+			"SQL" : "SELECT *\n  FROM tipologie_prodotti\n"
+		}
+]
+}

@@ -1276,6 +1276,7 @@ export class TFilterNotaDiCreditoPassiva extends TZFilter
       this.Barcode         = '',
       this.Descrizione     = ''
       this.Settore         = -1
+      this.Tipologia       = -1
       this.IdMagazzino     = -1
       this.SoloSottosoglia = false
     }
@@ -1312,6 +1313,8 @@ export class TFilterNotaDiCreditoPassiva extends TZFilter
         Parametri.Descrizione = '%' + this.Descrizione + '%';
       if(this.Settore && this.Settore != -1)
         Parametri.Settore = this.Settore;
+      if(this.Tipologia != -1)
+        Parametri.Tipologia = this.Tipologia;
       if(this.SoloSottosoglia)
         Parametri.SoloSottosoglia = 'T' 
       if(this.IdMagazzino && this.IdMagazzino != -1)
@@ -1322,7 +1325,7 @@ export class TFilterNotaDiCreditoPassiva extends TZFilter
     
     Apply(Component, OnSuccess, OnError, FromPosition = 0)
     {
-      if(this.NomeProdotto != -1 || this.PartNumber != '' || this.GetBarcodeFiltro() != '' || this.Settore != -1 || this.SoloSottosoglia || this.IdMagazzino != -1 )
+      if(this.NomeProdotto != -1 || this.PartNumber != '' || this.GetBarcodeFiltro() != '' || this.Settore != -1 || this.Tipologia != -1 || this.SoloSottosoglia || this.IdMagazzino != -1 )
       {
         let Self      = this
         let Parametri = {}

@@ -544,6 +544,7 @@ class TSystemInformation
                                                         Settori                                 : self.AdvQuery.FindResults(Results,'Settori'),
                                                         Magazzini                               : self.AdvQuery.FindResults(Results,'Magazzini'),
                                                         Prodotti                                : self.AdvQuery.FindResults(Results,'Prodotti'),
+                                                        TipologieProdotti                       : self.AdvQuery.FindResults(Results,'TipologieProdotti'),
                                                         Contropartite                           : self.AdvQuery.FindResults(Results,'Contropartite'),
                                                         VociPreventiviPredefinite               : self.AdvQuery.FindResults(Results, 'VociPreventiviPredefinite'),
                                                         ContiCasse                              : self.AdvQuery.FindResults(Results,'ContiCasse'),

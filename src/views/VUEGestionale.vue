@@ -37,6 +37,7 @@
 
                 <VUEAppContentCausali                 v-if="Pages.Causali" NomeModello="Causali" :Altezza="Altezza" />
                 <VUEAppContentCfgSettori              v-if="Pages.Settori" NomeModello="Settori" :Altezza="Altezza" />
+                <VUEAppContentCfgTipologieProdotti    v-if="Pages.TipologieProdotti" NomeModello="TipologieProdotti" :Altezza="Altezza" />
                 <VUEAppContentCfgMagazzini            v-if="Pages.Magazzini" NomeModello="Magazzini" :Altezza="Altezza" />
                 <VUEAppContentCfgZone                 v-if="Pages.Zone" NomeModello="Zone" :Altezza="Altezza" />
                 <VUEAppContentCfgContropartite        v-if="Pages.Contropartite" NomeModello="Contropartite" :Altezza="Altezza" />
@@ -86,6 +87,7 @@ import VUEAppContentAmmEsportaManualmente from './ContentPages/VUEAppContentAmmE
 import VUEAppContentCfgZone from '@/views/ContentPages/VUEAppContentCfgZone.vue';
 import VUEAppContentCfgContropartite from './ContentPages/VUEAppContentCfgContropartite.vue';
 import VUEAppContentCfgSettori from '@/views/ContentPages/VUEAppContentCfgSettori.vue';
+import VUEAppContentCfgTipologieProdotti from '@/views/ContentPages/VUEAppContentCfgTipologieProdotti.vue';
 import VUEAppContentCfgMagazzini from '@/views/ContentPages/VUEAppContentCfgMagazzini.vue';
 import { TSchedaGenerica } from '../../../../../../../Librerie/VUE/ZSchedaGenerica.js'
 
@@ -141,6 +143,7 @@ export default
 
                                           Settori                   : false, 
                                           Magazzini                 : false, 
+                                          TipologieProdotti         : false,
                                           TecniciCorsi              : false, 
                                           Zone                      : false, 
                                           Contropartite             : false,
@@ -177,6 +180,7 @@ export default
       VUEAppContentCfgZone,
       VUEAppContentCfgContropartite,
       VUEAppContentCfgSettori,
+      VUEAppContentCfgTipologieProdotti,
       VUEAppContentCfgMagazzini,
       VUEAppContentAmmEsportaSdI,
       VUEAppContentAmmEsportaManualmente,
@@ -255,9 +259,6 @@ export default
         this.Pages.Causali = this.$route.params.pagina == 'Causali';
         if(this.Pages.Causali) this.TitoloPagina = 'Causali';
 
-        // this.Pages.ScissionePagamenti =  this.$route.params.pagina == 'ScissionePagamenti';
-        // if(this.Pages.ScissionePagamenti) this.TitoloPagina = 'Scissione dei pagamenti';
-
         this.Pages.ModalitaPagamento =  this.$route.params.pagina == 'ModPagamento';
         if(this.Pages.ModalitaPagamento) this.TitoloPagina = 'Modalità pagamento';
 
@@ -286,6 +287,8 @@ export default
         if(this.Pages.VersioneGemini) this.TitoloPagina = 'Versione Gemini';
         this.Pages.Settori = this.$route.params.pagina == 'Settori';
         if(this.Pages.Settori) this.TitoloPagina = 'Settori merceologici';
+        this.Pages.TipologieProdotti = this.$route.params.pagina == 'TipologieProdotti';
+        if(this.Pages.TipologieProdotti) this.TitoloPagina = 'Tipologie prodotti';
         this.Pages.Magazzini = this.$route.params.pagina == 'Magazzini';
         if(this.Pages.Magazzini) this.TitoloPagina = 'Magazzini';
         this.Pages.Zone = this.$route.params.pagina == 'ConfigurazioneZone';

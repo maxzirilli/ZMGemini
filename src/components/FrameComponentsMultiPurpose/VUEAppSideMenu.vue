@@ -356,13 +356,20 @@ export default
                                 IconCfgExpanded : "fa-angle-up", 
                                 IconCfgShrinked : "fa-angle-down"
                               });
-                AMenu2.AddChild("Magazzini",
-                                { 
-                                  IdMenu          : TIdSideMenu.CFG_MAGAZZINI, 
-                                  IconCfg         : "fa-angle-right", 
-                                  IconCfgExpanded : "fa-angle-up", 
-                                  IconCfgShrinked : "fa-angle-down"
-                                });
+              AMenu2.AddChild("Magazzini",
+                              { 
+                                IdMenu          : TIdSideMenu.CFG_MAGAZZINI, 
+                                IconCfg         : "fa-angle-right", 
+                                IconCfgExpanded : "fa-angle-up", 
+                                IconCfgShrinked : "fa-angle-down"
+                              });
+              AMenu2.AddChild("Tipologie prodotti",
+                              { 
+                                IdMenu          : TIdSideMenu.CFG_TIPOLOGIE_PRODOTTI, 
+                                IconCfg         : "fa-angle-right", 
+                                IconCfgExpanded : "fa-angle-up", 
+                                IconCfgShrinked : "fa-angle-down"
+                              });
           }
 
 //--------------------------------- Nascondere tranne che ad Amministratore,Superutente e magazziniere ------------------------------------------------------------------------------------
